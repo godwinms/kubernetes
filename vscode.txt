@@ -1,0 +1,11 @@
+kubectl create deployment node-docker --image=urk24cs7151/node-docker --dry-run=client -o yaml > deployment.yaml
+
+ kubectl expose deployment node-docker --port=80 --target-port=3000 --type=LoadBalancer --dry-run=client -o yaml > service.yaml    
+
+ kubectl apply -f deployment.yaml
+
+kubectl apply -f service.yaml
+
+kubect get all
+
+minikube service node-docker --url

@@ -1,0 +1,6 @@
+docker build -t node-docker .
+docker run -u 3000:3000 -d node-docker .
+docker login -u urk24cs7151
+docker tag node-docker urk24cs7151/node-docker:2.0
+docker push urk24cs7151/node-docker:2.0
+minikube start
